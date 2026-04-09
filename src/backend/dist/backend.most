@@ -1,0 +1,301 @@
+// Version: 1.0.0
+type AlertId__758494499 = Nat;
+type AlertSeverity__79636275 = {#critical; #info; #warning};
+type AlertType__283419482 =
+  {#closure; #crowd; #reminder; #safety; #timing; #volunteer; #weather};
+type Alert__319708269 =
+  {
+    var alertType : AlertType__283419482;
+    destinationId : DestinationId__1049323589;
+    id : AlertId__758494499;
+    var isActive : Bool;
+    var message : Text;
+    var severity : AlertSeverity__79636275;
+    timestamp : Timestamp__301639476
+  };
+type BookingId__572944220 = Nat;
+type BookingStatus__96719981 = {#cancelled; #completed; #confirmed; #pending};
+type ChatMessage__559859432 =
+  {
+    id : MessageId__291319400;
+    senderId : UserId__158757552;
+    var text : Text;
+    threadId : ThreadId__466049231;
+    timestamp : Timestamp__301639476
+  };
+type ChatThread__377818600 =
+  {
+    id : ThreadId__466049231;
+    var lastMessage : Text;
+    participantIds : [UserId__158757552];
+    var placeContext : ?PlaceId__537084384;
+    var timestamp : Timestamp__301639476
+  };
+type ComplaintId__946927494 = Nat;
+type ComplaintReport__990721510 =
+  {
+    id : ComplaintId__946927494;
+    var reason : Text;
+    reporterId : UserId__158757552;
+    var status : ComplaintStatus__348956114;
+    var targetId : Nat;
+    var targetType : Text;
+    timestamp : Timestamp__301639476
+  };
+type ComplaintStatus__348956114 = {#open; #resolved; #reviewing};
+type ContributorId__36932301 = Nat;
+type ContributorProfile__98232844 =
+  {
+    var contributionCount : Nat;
+    id : ContributorId__36932301;
+    var trustScore : Nat;
+    userId : UserId__158757552;
+    var verifiedBadge : Bool
+  };
+type Coords__45384823 = {lat : Float; lng : Float};
+type CrowdLevel__322708885 = {#high; #low; #medium};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DestinationId__1049323589 = Nat;
+type Destination__653483194 =
+  {
+    var city : Text;
+    var description : Text;
+    id : DestinationId__1049323589;
+    var name : Text
+  };
+type FareRuleId__430647663 = Nat;
+type FareRule__587575963 =
+  {
+    var fromZone : Text;
+    id : FareRuleId__430647663;
+    var lastUpdated : Timestamp__301639476;
+    var maxFare : Nat;
+    var minFare : Nat;
+    var suggestedMode : Text;
+    var toZone : Text
+  };
+type HelperBooking__996423498 =
+  {
+    var date : Timestamp__301639476;
+    var duration : Text;
+    var fee : Nat;
+    helperId : HelperId__866910738;
+    id : BookingId__572944220;
+    var meetingPoint : Text;
+    var purpose : Text;
+    var status : BookingStatus__96719981;
+    travelerId : UserId__158757552
+  };
+type HelperId__866910738 = Nat;
+type HelperProfile__278821048 =
+  {
+    var areasCovered : [Text];
+    var availability : Text;
+    var familyFriendly : Bool;
+    id : HelperId__866910738;
+    var isPaid : Bool;
+    var isVerified : Bool;
+    var isVolunteer : Bool;
+    var languages : [Text];
+    var rating : Float;
+    var seniorFriendly : Bool;
+    var services : [Text];
+    userId : UserId__158757552;
+    var womenSafe : Bool
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type ItineraryBlock__39789366 =
+  {note : Text; placeId : PlaceId__537084384; time : Text};
+type Language__22065978 = {#english; #hindi};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LocalTip__991309764 =
+  {
+    authorId : UserId__158757552;
+    var category : TipCategory__444400893;
+    id : TipId__590210516;
+    var isVerified : Bool;
+    placeId : PlaceId__537084384;
+    var text : Text;
+    timestamp : Timestamp__301639476;
+    var upvotes : Nat
+  };
+type MessageId__291319400 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PlaceId__537084384 = Nat;
+type Place__808240538 =
+  {
+    var bestTime : Text;
+    var category : Text;
+    var coords : Coords__45384823;
+    var crowdLevel : CrowdLevel__322708885;
+    var description : Text;
+    destinationId : DestinationId__1049323589;
+    var fareHint : Text;
+    var hours : Text;
+    id : PlaceId__537084384;
+    var isVerified : Bool;
+    var name : Text;
+    var photos : [Text]
+  };
+type SavedTrip__239599748 =
+  {
+    id : TripId__520604014;
+    var itineraryBlocks : [ItineraryBlock__39789366];
+    var name : Text;
+    var places : [PlaceId__537084384];
+    userId : UserId__158757552
+  };
+type TempleSchedule__298150031 =
+  {
+    var aartiTimes : [Text];
+    var darshanTimes : [Text];
+    var dresscode : Text;
+    var entryGates : [Text];
+    var footwearPolicy : Text;
+    var phonePolicy : Text;
+    var poojaSchedule : Text;
+    var prasadamInfo : Text;
+    templeId : PlaceId__537084384
+  };
+type ThreadId__466049231 = Nat;
+type Timestamp__301639476 = Int;
+type TipCategory__444400893 =
+  {#food; #general; #hiddenGem; #safety; #temple; #transport};
+type TipId__590210516 = Nat;
+type TripId__520604014 = Nat;
+type UserId__158757552 = Nat;
+type UserRole__451090586 =
+  {#admin; #companion; #contributor; #family; #pilgrim; #tourist; #volunteer};
+type User__98118558 =
+  {
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    var isActive : Bool;
+    var languagePreference : Language__22065978;
+    var name : Text;
+    principal : Principal;
+    var role : UserRole__451090586
+  };
+type VolunteerTripId__1064653198 = Nat;
+type VolunteerTrip__664389328 =
+  {
+    var acceptingRequests : Bool;
+    var destination : Text;
+    var familyFriendly : Bool;
+    id : VolunteerTripId__1064653198;
+    var plannedTime : Timestamp__301639476;
+    var purpose : Text;
+    var seniorFriendly : Bool;
+    volunteerId : UserId__158757552;
+    var womenSafe : Bool
+  };
+actor {
+  stable alertIdCounter : {var value : Nat};
+  stable alerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alert__319708269]];
+      var elementIndex : Nat__490723111
+    };
+  stable bookingIdCounter : {var value : Nat};
+  stable chatMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__559859432]];
+      var elementIndex : Nat__490723111
+    };
+  stable chatThreads :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatThread__377818600]];
+      var elementIndex : Nat__490723111
+    };
+  stable complaintIdCounter : {var value : Nat};
+  stable complaints :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ComplaintReport__990721510]];
+      var elementIndex : Nat__490723111
+    };
+  stable contributorIdCounter : {var value : Nat};
+  stable contributorProfiles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContributorProfile__98232844]];
+      var elementIndex : Nat__490723111
+    };
+  stable destIdCounter : {var value : Nat};
+  stable destinations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Destination__653483194]];
+      var elementIndex : Nat__490723111
+    };
+  stable fareRuleIdCounter : {var value : Nat};
+  stable fareRules :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FareRule__587575963]];
+      var elementIndex : Nat__490723111
+    };
+  stable helperBookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HelperBooking__996423498]];
+      var elementIndex : Nat__490723111
+    };
+  stable helperIdCounter : {var value : Nat};
+  stable helperProfiles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HelperProfile__278821048]];
+      var elementIndex : Nat__490723111
+    };
+  stable messageIdCounter : {var value : Nat};
+  stable placeIdCounter : {var value : Nat};
+  stable places :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Place__808240538]];
+      var elementIndex : Nat__490723111
+    };
+  stable savedTrips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SavedTrip__239599748]];
+      var elementIndex : Nat__490723111
+    };
+  stable templeSchedules :
+    {
+      var root : Node__46230540<PlaceId__537084384, TempleSchedule__298150031>;
+      var size : Nat__490723111
+    };
+  stable threadIdCounter : {var value : Nat};
+  stable tipIdCounter : {var value : Nat};
+  stable tips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LocalTip__991309764]];
+      var elementIndex : Nat__490723111
+    };
+  stable tripIdCounter : {var value : Nat};
+  stable userIdCounter : {var value : Nat};
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__98118558]];
+      var elementIndex : Nat__490723111
+    };
+  stable volunteerTripIdCounter : {var value : Nat};
+  stable volunteerTrips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VolunteerTrip__664389328]];
+      var elementIndex : Nat__490723111
+    }
+};

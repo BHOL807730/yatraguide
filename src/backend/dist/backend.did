@@ -1,0 +1,464 @@
+type VolunteerTripPublic = 
+ record {
+   acceptingRequests: bool;
+   destination: text;
+   familyFriendly: bool;
+   id: VolunteerTripId;
+   plannedTime: Timestamp;
+   purpose: text;
+   seniorFriendly: bool;
+   volunteerId: UserId;
+   womenSafe: bool;
+ };
+type VolunteerTripId = nat;
+type UserRole = 
+ variant {
+   admin;
+   companion;
+   contributor;
+   family;
+   pilgrim;
+   tourist;
+   volunteer;
+ };
+type UserPublic = 
+ record {
+   createdAt: Timestamp;
+   id: UserId;
+   isActive: bool;
+   languagePreference: Language;
+   name: text;
+   "principal": principal;
+   role: UserRole;
+ };
+type UserId = nat;
+type UpsertTempleScheduleInput = 
+ record {
+   aartiTimes: vec text;
+   darshanTimes: vec text;
+   dresscode: text;
+   entryGates: vec text;
+   footwearPolicy: text;
+   phonePolicy: text;
+   poojaSchedule: text;
+   prasadamInfo: text;
+ };
+type UpdateUserInput = 
+ record {
+   languagePreference: opt Language;
+   name: opt text;
+   role: opt UserRole;
+ };
+type UpdateTripInput = 
+ record {
+   itineraryBlocks: opt vec ItineraryBlock;
+   name: opt text;
+   places: opt vec PlaceId;
+ };
+type UpdatePlaceInput = 
+ record {
+   bestTime: opt text;
+   category: opt text;
+   coords: opt Coords;
+   crowdLevel: opt CrowdLevel;
+   description: opt text;
+   fareHint: opt text;
+   hours: opt text;
+   isVerified: opt bool;
+   name: opt text;
+   photos: opt vec text;
+ };
+type UpdateHelperProfileInput = 
+ record {
+   areasCovered: opt vec text;
+   availability: opt text;
+   familyFriendly: opt bool;
+   isPaid: opt bool;
+   isVolunteer: opt bool;
+   languages: opt vec text;
+   seniorFriendly: opt bool;
+   services: opt vec text;
+   womenSafe: opt bool;
+ };
+type UpdateFareRuleInput = 
+ record {
+   fromZone: opt text;
+   maxFare: opt nat;
+   minFare: opt nat;
+   suggestedMode: opt text;
+   toZone: opt text;
+ };
+type TripId = nat;
+type TipId = nat;
+type TipCategory = 
+ variant {
+   food;
+   general;
+   hiddenGem;
+   safety;
+   temple;
+   transport;
+ };
+type Timestamp = int;
+type ThreadId = nat;
+type TempleSchedulePublic = 
+ record {
+   aartiTimes: vec text;
+   darshanTimes: vec text;
+   dresscode: text;
+   entryGates: vec text;
+   footwearPolicy: text;
+   phonePolicy: text;
+   poojaSchedule: text;
+   prasadamInfo: text;
+   templeId: PlaceId;
+ };
+type SendMessageInput = 
+ record {
+   "text": text;
+   threadId: ThreadId;
+ };
+type SavedTripPublic = 
+ record {
+   id: TripId;
+   itineraryBlocks: vec ItineraryBlock;
+   name: text;
+   places: vec PlaceId;
+   userId: UserId;
+ };
+type PlacePublic = 
+ record {
+   bestTime: text;
+   category: text;
+   coords: Coords;
+   crowdLevel: CrowdLevel;
+   description: text;
+   destinationId: DestinationId;
+   fareHint: text;
+   hours: text;
+   id: PlaceId;
+   isVerified: bool;
+   name: text;
+   photos: vec text;
+ };
+type PlaceId = nat;
+type MessageId = nat;
+type LocalTipPublic = 
+ record {
+   authorId: UserId;
+   category: TipCategory;
+   id: TipId;
+   isVerified: bool;
+   placeId: PlaceId;
+   "text": text;
+   timestamp: Timestamp;
+   upvotes: nat;
+ };
+type Language = 
+ variant {
+   english;
+   hindi;
+ };
+type ItineraryBlock = 
+ record {
+   note: text;
+   placeId: PlaceId;
+   time: text;
+ };
+type HelperProfilePublic = 
+ record {
+   areasCovered: vec text;
+   availability: text;
+   familyFriendly: bool;
+   id: HelperId;
+   isPaid: bool;
+   isVerified: bool;
+   isVolunteer: bool;
+   languages: vec text;
+   rating: float64;
+   seniorFriendly: bool;
+   services: vec text;
+   userId: UserId;
+   womenSafe: bool;
+ };
+type HelperId = nat;
+type HelperBookingPublic = 
+ record {
+   date: Timestamp;
+   duration: text;
+   fee: nat;
+   helperId: HelperId;
+   id: BookingId;
+   meetingPoint: text;
+   purpose: text;
+   status: BookingStatus;
+   travelerId: UserId;
+ };
+type FareRulePublic = 
+ record {
+   fromZone: text;
+   id: FareRuleId;
+   lastUpdated: Timestamp;
+   maxFare: nat;
+   minFare: nat;
+   suggestedMode: text;
+   toZone: text;
+ };
+type FareRuleId = nat;
+type DestinationPublic = 
+ record {
+   city: text;
+   description: text;
+   id: DestinationId;
+   name: text;
+ };
+type DestinationId = nat;
+type CrowdLevel = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type CreateVolunteerTripInput = 
+ record {
+   destination: text;
+   familyFriendly: bool;
+   plannedTime: Timestamp;
+   purpose: text;
+   seniorFriendly: bool;
+   womenSafe: bool;
+ };
+type CreateUserInput = 
+ record {
+   languagePreference: Language;
+   name: text;
+   role: UserRole;
+ };
+type CreateTripInput = 
+ record {
+   itineraryBlocks: vec ItineraryBlock;
+   name: text;
+   places: vec PlaceId;
+ };
+type CreateTipInput = 
+ record {
+   category: TipCategory;
+   placeId: PlaceId;
+   "text": text;
+ };
+type CreateThreadInput = 
+ record {
+   otherUserId: UserId;
+   placeContext: opt PlaceId;
+ };
+type CreatePlaceInput = 
+ record {
+   bestTime: text;
+   category: text;
+   coords: Coords;
+   crowdLevel: CrowdLevel;
+   description: text;
+   destinationId: DestinationId;
+   fareHint: text;
+   hours: text;
+   name: text;
+   photos: vec text;
+ };
+type CreateHelperProfileInput = 
+ record {
+   areasCovered: vec text;
+   availability: text;
+   familyFriendly: bool;
+   isPaid: bool;
+   isVolunteer: bool;
+   languages: vec text;
+   seniorFriendly: bool;
+   services: vec text;
+   womenSafe: bool;
+ };
+type CreateFareRuleInput = 
+ record {
+   fromZone: text;
+   maxFare: nat;
+   minFare: nat;
+   suggestedMode: text;
+   toZone: text;
+ };
+type CreateComplaintInput = 
+ record {
+   reason: text;
+   targetId: nat;
+   targetType: text;
+ };
+type CreateBookingInput = 
+ record {
+   date: Timestamp;
+   duration: text;
+   fee: nat;
+   helperId: HelperId;
+   meetingPoint: text;
+   purpose: text;
+ };
+type CreateAlertInput = 
+ record {
+   alertType: AlertType;
+   destinationId: DestinationId;
+   message: text;
+   severity: AlertSeverity;
+ };
+type Coords = 
+ record {
+   lat: float64;
+   lng: float64;
+ };
+type ContributorProfilePublic = 
+ record {
+   contributionCount: nat;
+   id: ContributorId;
+   trustScore: nat;
+   userId: UserId;
+   verifiedBadge: bool;
+ };
+type ContributorId = nat;
+type ComplaintStatus = 
+ variant {
+   open;
+   resolved;
+   reviewing;
+ };
+type ComplaintReportPublic = 
+ record {
+   id: ComplaintId;
+   reason: text;
+   reporterId: UserId;
+   status: ComplaintStatus;
+   targetId: nat;
+   targetType: text;
+   timestamp: Timestamp;
+ };
+type ComplaintId = nat;
+type ChatThreadPublic = 
+ record {
+   id: ThreadId;
+   lastMessage: text;
+   participantIds: vec UserId;
+   placeContext: opt PlaceId;
+   timestamp: Timestamp;
+ };
+type ChatMessagePublic = 
+ record {
+   id: MessageId;
+   senderId: UserId;
+   "text": text;
+   threadId: ThreadId;
+   timestamp: Timestamp;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type BookingId = nat;
+type AlertType = 
+ variant {
+   closure;
+   crowd;
+   reminder;
+   safety;
+   timing;
+   volunteer;
+   weather;
+ };
+type AlertSeverity = 
+ variant {
+   critical;
+   info;
+   warning;
+ };
+type AlertPublic = 
+ record {
+   alertType: AlertType;
+   destinationId: DestinationId;
+   id: AlertId;
+   isActive: bool;
+   message: text;
+   severity: AlertSeverity;
+   timestamp: Timestamp;
+ };
+type AlertId = nat;
+service : {
+  becomeContributor: () -> (ContributorProfilePublic);
+  createAlert: (input: CreateAlertInput) -> (AlertPublic);
+  createBooking: (input: CreateBookingInput) -> (HelperBookingPublic);
+  createChatThread: (input: CreateThreadInput) -> (ChatThreadPublic);
+  createComplaint: (input: CreateComplaintInput) -> (ComplaintReportPublic);
+  createDestination: (name: text, description: text, city: text) ->
+   (DestinationPublic);
+  createFareRule: (input: CreateFareRuleInput) -> (FareRulePublic);
+  createHelperProfile: (input: CreateHelperProfileInput) ->
+   (HelperProfilePublic);
+  createPlace: (input: CreatePlaceInput) -> (PlacePublic);
+  createTip: (input: CreateTipInput) -> (LocalTipPublic);
+  createTrip: (input: CreateTripInput) -> (SavedTripPublic);
+  createVolunteerTrip: (input: CreateVolunteerTripInput) ->
+   (VolunteerTripPublic);
+  deactivateAlert: (id: AlertId) -> (bool);
+  deleteFareRule: (id: FareRuleId) -> (bool);
+  deleteTrip: (id: TripId) -> (bool);
+  getContributorProfile: (userId: UserId) ->
+   (opt ContributorProfilePublic) query;
+  getDestination: (id: DestinationId) -> (opt DestinationPublic) query;
+  getHelper: (id: HelperId) -> (opt HelperProfilePublic) query;
+  getMyProfile: () -> (opt UserPublic) query;
+  getPlace: (id: PlaceId) -> (opt PlacePublic) query;
+  getTempleSchedule: (templeId: PlaceId) -> (opt TempleSchedulePublic) query;
+  getThread: (id: ThreadId) -> (opt ChatThreadPublic) query;
+  getTrip: (id: TripId) -> (opt SavedTripPublic) query;
+  getUser: (id: UserId) -> (opt UserPublic) query;
+  listActiveAlerts: (destinationId: DestinationId) -> (vec AlertPublic) query;
+  listActiveVolunteerTrips: () -> (vec VolunteerTripPublic) query;
+  listAllAlerts: (destinationId: DestinationId) -> (vec AlertPublic) query;
+  listAllFareRules: () -> (vec FareRulePublic) query;
+  listDestinations: () -> (vec DestinationPublic) query;
+  listFareRules: (fromZone: text, toZone: text) -> (vec FareRulePublic) query;
+  listHelperBookings: (helperId: HelperId) -> (vec HelperBookingPublic) query;
+  listHelpers: (familyFriendly: opt bool, womenSafe: opt bool,
+   seniorFriendly: opt bool, language: opt text) ->
+   (vec HelperProfilePublic) query;
+  listMessages: (threadId: ThreadId) -> (vec ChatMessagePublic) query;
+  listMyBookings: () -> (vec HelperBookingPublic) query;
+  listMyThreads: () -> (vec ChatThreadPublic) query;
+  listMyTrips: () -> (vec SavedTripPublic) query;
+  listOpenComplaints: () -> (vec ComplaintReportPublic) query;
+  listPlaces: (destinationId: DestinationId) -> (vec PlacePublic) query;
+  listPlacesByCategory: (category: text) -> (vec PlacePublic) query;
+  listTips: (placeId: PlaceId) -> (vec LocalTipPublic) query;
+  listTipsByCategory: (category: TipCategory) -> (vec LocalTipPublic) query;
+  listUsers: () -> (vec UserPublic) query;
+  listVerifiedTips: () -> (vec LocalTipPublic) query;
+  registerUser: (input: CreateUserInput) -> (UserPublic);
+  sendMessage: (input: SendMessageInput) -> (ChatMessagePublic);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) ->
+   (opt HelperBookingPublic);
+  updateComplaintStatus: (id: ComplaintId, status: ComplaintStatus) ->
+   (opt ComplaintReportPublic);
+  updateFareRule: (id: FareRuleId, input: UpdateFareRuleInput) ->
+   (opt FareRulePublic);
+  updateHelperAvailability: (id: HelperId, availability: text) -> (bool);
+  updateHelperProfile: (id: HelperId, input: UpdateHelperProfileInput) ->
+   (opt HelperProfilePublic);
+  updatePlace: (id: PlaceId, input: UpdatePlaceInput) -> (opt PlacePublic);
+  updateTrip: (id: TripId, input: UpdateTripInput) -> (opt SavedTripPublic);
+  updateUser: (input: UpdateUserInput) -> (UserPublic);
+  updateVolunteerTripAccepting: (id: VolunteerTripId, accepting: bool) ->
+   (bool);
+  upsertTempleSchedule: (templeId: PlaceId, input:
+   UpsertTempleScheduleInput) -> (TempleSchedulePublic);
+  upvoteTip: (id: TipId) -> (bool);
+  verifyContributor: (userId: UserId) -> (bool);
+  verifyHelper: (id: HelperId) -> (bool);
+  verifyPlace: (id: PlaceId) -> (bool);
+  verifyTip: (id: TipId) -> (bool);
+}

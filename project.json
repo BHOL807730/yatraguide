@@ -1,0 +1,30 @@
+{
+  "overview": "A mobile-first local travel intelligence platform for Mathura/Vrindavan, combining hyperlocal on-ground guidance, temple utilities (darshan schedules, queue advisories, visitor rules), fair-price fare tools, crowd awareness, and a human assistance layer — chat with locals, hire companions, and join volunteer pilgrim groups.",
+  "features": [
+    "Bottom-tab navigation: Home, Explore, Assist Hub, Planner, Alerts, Profile",
+    "Place & temple discovery with crowd level, trust badge, price band, open/closed status",
+    "Specialized temple details with darshan/aarti schedule, prasadam info, and visitor rules",
+    "Human assistance layer: chat with locals, hire companions, volunteer match",
+    "Fare & route assistant with transport mode suggestions and user-reported fares",
+    "Local tips feed with freshness indicators, verified contributor badges, and category filters",
+    "Trip planner with day-block itineraries and auto-sort by crowd/distance",
+    "Contributor panel for submitting tips, fare updates, and crowd reports",
+    "Admin dashboard with approval flows, analytics, and moderation tools",
+    "Pre-populated sample data: Banke Bihari, ISKCON, Dwarkadhish temples + sweet shops, helpers, tips",
+    "Role-based access: tourist, contributor, volunteer, companion, admin",
+    "Saffron/orange design with bilingual (English + Hindi) labels and trust indicators"
+  ],
+  "category": "travel",
+  "tags": [
+    "travel",
+    "pilgrimage",
+    "local-guide",
+    "temples",
+    "mathura",
+    "vrindavan",
+    "mobile-first",
+    "hyperlocal",
+    "community"
+  ],
+  "last_updated": "2026-04-08T21:12:34.343Z"
+}
